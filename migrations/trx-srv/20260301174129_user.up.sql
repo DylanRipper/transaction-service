@@ -1,0 +1,10 @@
+CREATE TABLE "user"(
+    "id" BIGSERIAL PRIMARY KEY NOT NULL,
+    "username" VARCHAR(255) NOT NULL,
+    "email" VARCHAR(255) NOT NULL,
+    "password" VARCHAR(255) NOT NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE NULL,
+    "deleted_at" TIMESTAMP(0) WITHOUT TIME ZONE NULL,
+	CONSTRAINT user_email_unique UNIQUE (email)
+);

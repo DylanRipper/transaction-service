@@ -1,0 +1,278 @@
+definitions:
+  request.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  request.CreateWalletRequest:
+    properties:
+      currency:
+        type: string
+    type: object
+  request.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  request.PaymentRequest:
+    properties:
+      amount:
+        type: number
+      idempotencyKey:
+        type: string
+    type: object
+  request.TopUpRequest:
+    properties:
+      amount:
+        type: number
+      idempotencyKey:
+        description: untuk pencegahan double transaksi
+        type: string
+    type: object
+  request.TransferRequest:
+    properties:
+      amount:
+        type: number
+      idempotencyKey:
+        type: string
+      recipientWalletID:
+        type: integer
+      sourceWalletID:
+        type: integer
+    type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a API for Transaction Service
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: API Transaction Service
+  version: 1.0.0
+paths:
+  /trx-srv/v1/auth/create-user:
+    post:
+      description: Untuk membuat akun user
+      parameters:
+      - description: request create user
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateUserRequest'
+      responses:
+        "200":
+          description: OK
+          schema: {}
+        "403":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Auth
+  /trx-srv/v1/auth/login:
+    post:
+      description: Untuk login
+      parameters:
+      - description: request login
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/request.LoginRequest'
+      responses:
+        "200":
+          description: OK
+          schema: {}
+        "403":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Auth
+  /trx-srv/v1/wallets:
+    post:
+      description: Pembuatan wallet per currency
+      parameters:
+      - description: Authorization Token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: request create wallet
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateWalletRequest'
+      responses:
+        "201":
+          description: Created
+          schema: {}
+        "400":
+          description: Error
+        "422":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Wallet
+  /trx-srv/v1/wallets/{id}:
+    get:
+      description: Mengambil informasi saldo dan currency
+      parameters:
+      - description: Authorization Token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Wallet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema: {}
+        "400":
+          description: Error
+        "422":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Wallet
+  /trx-srv/v1/wallets/{id}/pay:
+    post:
+      description: Pembayaran menggunakan saldo wallet
+      parameters:
+      - description: Authorization Token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Wallet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: request payment
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/request.PaymentRequest'
+      responses:
+        "200":
+          description: OK
+          schema: {}
+        "400":
+          description: Error
+        "422":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Wallet
+  /trx-srv/v1/wallets/{id}/suspend:
+    post:
+      description: Menonaktifkan wallet
+      parameters:
+      - description: Authorization Token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Wallet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema: {}
+        "400":
+          description: Error
+        "422":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Wallet
+  /trx-srv/v1/wallets/{id}/topup:
+    post:
+      description: Tambah saldo ke wallet
+      parameters:
+      - description: Authorization Token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Wallet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: request topup
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/request.TopUpRequest'
+      responses:
+        "200":
+          description: OK
+          schema: {}
+        "400":
+          description: Error
+        "422":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Wallet
+  /trx-srv/v1/wallets/transfer:
+    post:
+      description: Transfer antar wallet
+      parameters:
+      - description: Authorization Token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: request transfer
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/request.TransferRequest'
+      responses:
+        "200":
+          description: OK
+          schema: {}
+        "400":
+          description: Error
+        "422":
+          description: Error
+        "500":
+          description: Error
+      tags:
+      - Wallet
+securityDefinitions:
+  BasicAuth:
+    type: basic
+swagger: "2.0"
